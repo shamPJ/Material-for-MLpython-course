@@ -53,7 +53,15 @@ def replace_terms_with_gls(tex_text, glossary):
     #    This avoids index-shift problems when applying multiple replacements.
     replacements = []  # list of (start, end, replacement_text, name)
 
-    for term, fields in glossary.items():
+    # Sort terms by length of their 'name' (longest first)
+    # to avoid K-means --> K-\gls{means}
+    sorted_terms = sorted(
+        glossary.items(),
+        key=lambda item: len(item[1].get("name") or ""),
+        reverse=True
+    )
+
+    for term, fields in sorted_terms:
         name = fields.get("name")
         plural = fields.get("plural")
 
@@ -86,7 +94,7 @@ def replace_terms_with_gls(tex_text, glossary):
                     # match is inside its own definition -> skip replacing
                     continue
 
-                 # If immediately preceded by a backslash, skip (e.g., \term, \Matrix)
+                # If immediately preceded by a backslash, skip (e.g., \term, \Matrix)
                 if start > 0 and tex_text[start - 1] == '\\':
                     continue
 
@@ -94,6 +102,9 @@ def replace_terms_with_gls(tex_text, glossary):
                 if start > 0 and tex_text[start - 1] == '{':
                     continue
 
+                # Skip if overlaps with an already planned replacement
+                if any(not (end <= r_start or start >= r_end) for r_start, r_end, _, _ in replacements):
+                    continue
                 # Otherwise, this occurrence is OK to replace
                 replacement_text = f'\\glspl{{{term}}}' if kind == "plural" else f'\\gls{{{term}}}'
                 replacements.append((start, end, replacement_text, display))
