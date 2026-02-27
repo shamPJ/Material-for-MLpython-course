@@ -1,6 +1,8 @@
+K-\glspl{mean}, \glspl{mean}, \gls{mean}
+
 \newglossaryentry{pseudoinverse}
 {name={pseudoinverse},
-	description={\gls{randomexperiment}, \gls{randomexperiment}. The \index{pseudoinverse}Moore–Penrose pseudoinverse $\mA^{+}$ 
+	description={random experiment, \gls{randomexperiment}. The \index{pseudoinverse}Moore–Penrose pseudoinverse $\mA^{+}$ 
 		of a \gls{matrix} $\featuremtx \in \mathbb{R}^{\samplesize \times \nrfeatures}$ 
 		generalizes the notion of an \gls{inverse} \cite{GolubVanLoanBook}. 
 		The pseudoinverse arises naturally in \gls{ridgeregression} for a 
@@ -24,7 +26,7 @@
 
 \newglossaryentry{randomexperiment}
 {name={random experiment},
-	description={\gls{pseudoinverse} \gls{pseudoinverse} A random experiment\index{random experiment} is a physical (or abstract) process 
+	description={pseudoinverse \gls{pseudoinverse} A random experiment\index{random experiment} is a physical (or abstract) process 
 		that produces an outcome $\outcome$ from a set $\samplespace$ of possibilities. 
 		This set of all possible outcomes is referred to as the \gls{samplespace} of 
 		the experiment. The key characteristic of a random experiment is that its 
@@ -34,7 +36,7 @@
 		random experiments. A key conceptual property of a random experiment is that it can 
 		be repeated under identical conditions. Strictly speaking, repeating a random experiment 
 		a given number of $\samplesize$ times defines a new random experiment. The outcomes 
-		of this new experiment are length-$\samplesize$ sequences of outcomes 
+		of this new experiment are length-$\samplesize$ \glspl{sequence} of outcomes 
 		from the original experiment (see Fig. \ref{fig_randomexperiment_dict}). While the outcome of a single experiment is 
 		uncertain, the long-run behaviour of the outcomes of repeated experiments 
 		tends to become increasingly predictable. This informal claim can be made 
@@ -43,24 +45,24 @@
 		\begin{figure}[H]
 			\begin{center}
 				\begin{tikzpicture}[>=Stealth, node distance=1.5cm and 2cm, every node/.style={font=\small}]
-					\node (experiment) [draw, rectangle, rounded corners, minimum width=2.6cm, align=center] {random\\experiment};
+					\node (experiment) [draw, rectangle, rounded corners, \gls{minimum} width=2.6cm, align=center] {random\\experiment};
 					\node (omega) [right=of experiment] {$\outcome \in \samplespace$};
 					\coordinate (rightpad) at ($(omega.east) + (0.2,0)$);
 					\draw[->] (experiment) -- (omega);
-					\node (sequence) [below=of experiment, yshift=-0.5cm] {$(\outcome^{(1)}, \,\outcome^{(2)}, \,\dots, \,\outcome^{(\samplesize)})$};
-					\node (sequence1) [below=of sequence, yshift=-0.5cm] {$(\datapoint^{(1)}, \,\datapoint^{(2)}, \,\dots, \,\datapoint^{(\samplesize)})$};
-					\draw[->, thick] (experiment.south) -- node[midway, right, xshift=3pt] {repeat $\samplesize$ times} (sequence.north);
-					\draw[->, thick] (sequence.south) -- node[midway, right, xshift=3pt] {\glspl{rv}} (sequence1.north);
+					\node (\gls{sequence}) [below=of experiment, yshift=-0.5cm] {$(\outcome^{(1)}, \,\outcome^{(2)}, \,\dots, \,\outcome^{(\samplesize)})$};
+					\node (sequence1) [below=of \gls{sequence}, yshift=-0.5cm] {$(\datapoint^{(1)}, \,\datapoint^{(2)}, \,\dots, \,\datapoint^{(\samplesize)})$};
+					\draw[->, thick] (experiment.south) -- node[midway, right, xshift=3pt] {repeat $\samplesize$ times} (\gls{sequence}.north);
+					\draw[->, thick] (\gls{sequence}.south) -- node[midway, right, xshift=3pt] {\glspl{rv}} (sequence1.north);
 					% Anchor node ~60% along the repeat arrow
-					\path (experiment.south) -- (sequence.north) coordinate[pos=0.6] (repeatpoint);
+					\path (experiment.south) -- (\gls{sequence}.north) coordinate[pos=0.6] (repeatpoint);
 					% Dotted rounded box enclosing experiment and part of repeat arrow
-					\node[draw=black, rounded corners, dotted, fit={(experiment) (repeatpoint) (rightpad)}, inner sep=8pt, label=above:{new random experiment with $\samplespace' = \samplespace \times \ldots \times \samplespace$}] {};
+					\node[draw=black, rounded corners, dotted, fit={(experiment) (repeatpoint) (rightpad)}, inner sep=8pt, \gls{label}=above:{new random experiment with $\samplespace' = \samplespace \times \ldots \times \samplespace$}] {};
 				\end{tikzpicture}
 			\end{center}
 			\caption{A random experiment produces an outcome $\outcome \in \samplespace$ from a set 
 				of possibilities (i.e., a \gls{samplespace}) 
 				$\samplespace$. Repeating the experiment $\samplesize$ times yields another random 
-				experiment, whose outcomes are sequences 
+				experiment, whose outcomes are \glspl{sequence} 
 				$(\outcome^{(1)}, \,\outcome^{(2)}, \,\dots, \,\outcome^{(\samplesize)}) \in \samplespace\times\ldots\times \samplespace$. 
 				One example of a random experiment arising in many \gls{ml} applications is the gathering 
 				of a \gls{trainset} $\datapoint^{(1)},\,\ldots,\,\datapoint^{(\samplesize)}$. \label{fig_randomexperiment_dict}}
@@ -70,10 +72,10 @@
 			\item \Gls{data} collection: The \glspl{datapoint} collected in \gls{erm}-based methods 
 			can be interpreted as \glspl{rv}, i.e., as \glspl{function} of the outcome $\outcome \in \samplespace$ 
 			of a random experiment. 
-			\item \Gls{stochGD} uses a random experiment at each iteration to select a subset of 
+			\item \Gls{stochGD} uses a random experiment at each \gls{iteration} to select a subset of 
 			the \gls{trainset}. 
 			\item \Gls{privprot} methods use random experiments to perturb  
-			the outputs of an \gls{ml} method to ensure \gls{diffpriv}. 
+			the \glspl{output} of an \gls{ml} method to ensure \gls{diffpriv}. 
 		\end{itemize} 
 		See also: \gls{samplespace}, \gls{rv}, \gls{probability}, \gls{probspace}.},
 	firstplural={random experiments},
@@ -82,11 +84,10 @@
 	text={random experiment}
 }
 
-
 \newglossaryentry{dimension}
 {name={dimension},
 	description={
-		The \index{dimension}dimension $\dim \mathcal{A}$ of a 
+		The \index{dimension}\gls{dimension} $\dim \mathcal{A}$ of a 
 		\gls{vectorspace} $\mathcal{A}$ is the cardinality of any 
 		\gls{basis} of $\mathcal{A}$ \cite{StrangLinAlg2016}. 
 		Strictly speaking, this definition applies only to finite-dimensional \glspl{vectorspace}, 
@@ -97,13 +98,13 @@
 				%	\draw[->, thin, gray] (-0.2,0) -- (3.2,0) node[right] {$\vw^{(1)}$};
 				%	\draw[->, thin, gray] (0,-0.2) -- (0,3.2) node[above] {$\vw^{(1)}$};
 				\coordinate (O) at (0,0);
-				% Basis 1: standard (solid)
+				% \gls{basis} 1: standard (solid)
 				\draw[->, thick] (O) -- (1.8,0) node[below right] {$\ve^{(1)}$};
 				\draw[->, thick] (O) -- (0,1.6) node[above left] {$\ve^{(2)}$};
-				% Basis 2: rotated by ~45° (dashed)
+				% \gls{basis} 2: rotated by ~45° (dashed)
 				\draw[->, thick, dashed, shift={(3.5,0.5)}] (0,0) -- (1.2,1.2) node[above right] {$\vu^{(1)}$};
 				\draw[->, thick, dashed, shift={(3.5,0.5)}] (0,0) -- (-1.2,1.2) node[above left] {$\vu^{(2)}$};
-				% Basis 3: non-orthogonal / skewed (dotted)
+				% \gls{basis} 3: non-orthogonal / skewed (dotted)
 				\draw[->, thick, dotted, shift={(-2.5,-2.5)}] (O) -- (2.0,0.6) node[above right] {$\vw^{(1)}$};
 				\draw[->, thick, dotted, shift={(-2.5,-2.5)}] (O) -- (0.4,1.8) node[left] {$\vw^{(2)}$};
 				% Simple legend
@@ -114,7 +115,7 @@
 				\big\{\vw^{(1)},\vw^{(2)} \big\}$, for the \gls{vectorspace} $\mathbb{R}^{2}$.} 
 		\end{figure}
 		For such spaces, 
-		all \glspl{basis} have the same cardinality, which is the dimension of the space 
+		all \glspl{basis} have the same cardinality, which is the \gls{dimension} of the space 
 		\cite[Ch.~2]{Axler2025}.	
 		\\
 		See also: \gls{vectorspace}, \gls{basis}. 

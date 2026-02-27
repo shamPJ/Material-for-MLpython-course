@@ -137,8 +137,8 @@ def replace_terms_with_gls(tex_text, glossary):
 def main():
     # Set your filenames here
     glossary_file = Path("ADictML_Glossary_English.tex")
-    paper_file = Path("FedKMeansAJ.tex")  # <-- change this to your actual paper filename
-    output_file = paper_file  # write back to the paper's filename
+    paper_file = Path("test.tex")  # <-- change this to your actual paper filename
+    output_file = Path("out.tex")  # write back to the paper's filename
 
     glossary_text = glossary_file.read_text(encoding="utf-8")
     paper_text = paper_file.read_text(encoding="utf-8")
